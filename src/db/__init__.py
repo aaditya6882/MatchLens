@@ -1,0 +1,51 @@
+"""Database domain models and schema helpers for MatchLens."""
+
+from src.db.models import (
+    AnalysisRun,
+    DataAsset,
+    EventCorrection,
+    MatchFrame,
+    MatchRecord,
+    MatchTrackingRow,
+    TrackingDetection,
+    TrackingFrame,
+    Video,
+    VideoAnalysis,
+    VideoEmbedding,
+    VideoEvent,
+    VideoIdentification,
+    VideoSegment,
+)
+from src.db.repository import (
+    AnalysisRepository,
+    DataRepository,
+    EmbeddingRepository,
+    EventRepository,
+    TrackingRepository,
+    VideoRepository,
+    load_schema_sql,
+)
+
+__all__ = [
+    "Video",
+    "AnalysisRun",
+    "VideoIdentification",
+    "VideoAnalysis",
+    "VideoSegment",
+    "VideoEvent",
+    "EventCorrection",
+    "TrackingFrame",
+    "TrackingDetection",
+    "VideoEmbedding",
+    "MatchRecord",
+    "MatchTrackingRow",
+    "MatchFrame",
+    "DataAsset",
+    "VideoRepository",
+    "AnalysisRepository",
+    "EventRepository",
+    "TrackingRepository",
+    "EmbeddingRepository",
+    "DataRepository",
+    "load_schema_sql",
+]

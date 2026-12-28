@@ -3,19 +3,21 @@ import pytest
 from src.events.schema import Event
 from src.events.store import EventStore
 
+pytestmark = pytest.mark.django_db
+
 
 def ev(t=10.0, type="shot", team="home", **kw):
     return Event(match_id="m1", type=type, team=team, start_s=t, end_s=t + 2, **kw)
 
 
 def test_add_and_list_sorted():
-    s = EventStore(":memory:")
+    s = EventStore()
     s.add_many([ev(30), ev(10), ev(20)])
     assert [e.start_s for e in s.list_events("m1")] == [10, 20, 30]
 
 
 def test_confirm_reject_edit_are_logged():
-    s = EventStore(":memory:")
+    s = EventStore()
     i = s.add(ev(10))
     s.confirm(i)
     s.edit(i, start_s=11.0, end_s=13.0)
@@ -27,7 +29,7 @@ def test_confirm_reject_edit_are_logged():
 
 
 def test_edit_validates_and_blocks_protected_fields():
-    s = EventStore(":memory:")
+    s = EventStore()
     i = s.add(ev(10))
     with pytest.raises(ValueError):
         s.edit(i, status="confirmed")                      # status is not editable directly
@@ -36,7 +38,7 @@ def test_edit_validates_and_blocks_protected_fields():
 
 
 def test_filters():
-    s = EventStore(":memory:")
+    s = EventStore()
     s.add_many([ev(10, "shot", "home"), ev(20, "attack", "away")])
     assert len(s.list_events("m1", type="shot")) == 1
     assert len(s.list_events("m1", team="away")) == 1

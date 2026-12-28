@@ -91,7 +91,7 @@ CREATE TABLE IF NOT EXISTS analysis_runs (
     created_at          TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE INDEX IF NOT EXISTS idx_analysis_runs_video_created
+CREATE INDEX IF NOT EXISTS idx_analysis_runs_v_created
     ON analysis_runs (video_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_analysis_runs_status
     ON analysis_runs (status)
@@ -130,7 +130,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS uq_video_identifications_primary
     ON video_identifications (video_id)
     WHERE is_primary = TRUE;
 
-CREATE INDEX IF NOT EXISTS idx_video_identifications_teams
+CREATE INDEX IF NOT EXISTS idx_video_ident_teams
     ON video_identifications (home_team, away_team);
 
 DROP TRIGGER IF EXISTS trg_video_identifications_updated_at ON video_identifications;
@@ -163,7 +163,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS uq_video_analyses_latest
     ON video_analyses (video_id)
     WHERE is_latest = TRUE;
 
-CREATE INDEX IF NOT EXISTS idx_video_analyses_video_created
+CREATE INDEX IF NOT EXISTS idx_video_analyses_v_created
     ON video_analyses (video_id, created_at DESC);
 
 DROP TRIGGER IF EXISTS trg_video_analyses_updated_at ON video_analyses;
@@ -301,7 +301,7 @@ CREATE TABLE IF NOT EXISTS tracking_detections (
 
 CREATE INDEX IF NOT EXISTS idx_tracking_detections_frame
     ON tracking_detections (frame_id);
-CREATE INDEX IF NOT EXISTS idx_tracking_detections_video_track
+CREATE INDEX IF NOT EXISTS idx_track_detections_v_track
     ON tracking_detections (video_id, track_id)
     WHERE track_id IS NOT NULL;
 
@@ -328,11 +328,11 @@ CREATE TABLE IF NOT EXISTS video_embeddings (
         CHECK (start_s IS NULL OR end_s IS NULL OR end_s >= start_s)
 );
 
-CREATE INDEX IF NOT EXISTS idx_video_embeddings_video_target
+CREATE INDEX IF NOT EXISTS idx_video_embed_v_target
     ON video_embeddings (video_id, target_type);
 
 -- HNSW index for fast approximate nearest-neighbor cosine similarity search
-CREATE INDEX IF NOT EXISTS idx_video_embeddings_hnsw_cosine
+CREATE INDEX IF NOT EXISTS idx_video_embed_hnsw
     ON video_embeddings USING hnsw (embedding vector_cosine_ops);
 
 COMMIT;
